@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+My Wishlist
+</h2>
+
+{% if items %}
+
+<div class="row">
+
+{% for item in items %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card p-3">
+
+{% if item.product.image %}
+<img src="{{ item.product.image.url }}" class="img-fluid mb-3">
+{% endif %}
+
+<h4>{{ item.product.name }}</h4>
+
+<p>₹ {{ item.product.price }}</p>
+
+<a href="{% url 'product_detail' item.product.id %}" class="btn btn-gold mb-2">
+View Product
+</a>
+
+<a href="{% url 'remove_wishlist' item.id %}" class="btn btn-danger">
+Remove
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<h4>No products in wishlist.</h4>
+
+{% endif %}
+
+{% endblock %}

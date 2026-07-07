@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+My Orders
+
+</h2>
+
+{% if orders %}
+
+<table class="table table-dark">
+
+<tr>
+
+<th>Order ID</th>
+<th>Total</th>
+<th>Date</th>
+
+</tr>
+
+{% for order in orders %}
+
+<tr>
+
+<td>#{{ order.id }}</td>
+
+<td>₹ {{ order.total_price }}</td>
+
+<td>{{ order.created_at }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<h3>No Orders Yet.</h3>
+
+{% endif %}
+
+{% endblock %}

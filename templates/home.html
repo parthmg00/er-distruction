@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<div class="p-5 mb-5 text-center rounded" style="background:#1b1b1b;">
+
+    <h1 class="display-3 text-warning">
+
+        ER_DESTRUCTION
+
+    </h1>
+
+    <h3>
+
+        Premium Gym Clothing & Supplements
+
+    </h3>
+
+    <p>
+
+        Build Strength. Build Confidence. Destroy Limits.
+
+    </p>
+
+    <a href="#products" class="btn btn-gold btn-lg">
+
+        Shop Now
+
+    </a>
+
+</div>
+
+<!-- Search & Category Filter -->
+
+<div class="mb-5">
+
+<form method="GET">
+
+<div class="row">
+
+<div class="col-md-5">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search Products...">
+
+</div>
+
+<div class="col-md-5">
+
+<select
+name="category"
+class="form-select">
+
+<option value="">
+
+All Categories
+
+</option>
+
+{% for category in categories %}
+
+<option value="{{ category.id }}">
+
+{{ category.name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-2">
+
+<button
+type="submit"
+class="btn btn-gold w-100">
+
+Search
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- Products -->
+
+<div id="products">
+
+<h2 class="mb-4">
+
+Latest Products
+
+</h2>
+
+<div class="row">
+
+{% for product in products %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card h-100">
+
+{% if product.image %}
+
+<img
+src="{{ product.image.url }}"
+class="card-img-top"
+style="height:300px;object-fit:cover;">
+
+{% endif %}
+
+<div class="card-body">
+
+<h4>
+
+{{ product.name }}
+
+</h4>
+
+<p>
+
+₹ {{ product.price }}
+
+</p>
+
+<a
+href="{% url 'product_detail' product.id %}"
+class="btn btn-gold">
+
+View Product
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}
